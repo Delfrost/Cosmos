@@ -1,89 +1,25 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import { Menu, X, Gamepad2, Code2, Bot, Rocket } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Gamepad2, Code2, Bot, ArrowRight, Layers } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ContactModal from '@/components/layout/ContactModal';
 
 const navItems = [
-  { name: 'Gaming',    href: '/gaming',    icon: Gamepad2, color: '#00ffa3', rgb: '0,255,163'   },
-  { name: 'Fullstack', href: '/fullstack', icon: Code2,    color: '#00e5ff', rgb: '0,229,255'   },
-  { name: 'AI',        href: '/ai',        icon: Bot,      color: '#b44dff', rgb: '180,77,255'  },
+  { name: 'Gaming',            href: '/gaming',     icon: Gamepad2, color: 'var(--gaming)' },
+  { name: 'AI & Automation',   href: '/ai',         icon: Bot,      color: 'var(--ai)' },
+  { name: 'Fullstack & Mobile', href: '/fullstack',  icon: Code2,    color: 'var(--fullstack)' },
+  { name: 'Enterprise & ERP',  href: '/enterprise', icon: Layers,   color: 'var(--enterprise)' },
 ];
 
-/* ── Custom Cursor ─────────────────────────────── */
-function Cursor() {
-  const mx = useMotionValue(-200), my = useMotionValue(-200);
-  const rx = useSpring(useMotionValue(-200), { stiffness: 120, damping: 18 });
-  const ry = useSpring(useMotionValue(-200), { stiffness: 120, damping: 18 });
-  const [accent, setAccent] = useState('#ffffff');
-  const [big, setBig]       = useState(false);
-
-  useEffect(() => {
-    const move = (e: MouseEvent) => {
-      mx.set(e.clientX); my.set(e.clientY);
-      (rx as any).set(e.clientX); (ry as any).set(e.clientY);
-    };
-    const over = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement).closest('[data-cur]');
-      setBig(!!el);
-      setAccent(el?.getAttribute('data-cur') || '#ffffff');
-    };
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseover', over);
-    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseover', over); };
-  }, []);
-
-  return (
-    <>
-      <motion.div style={{ x: mx, y: my, translateX: '-50%', translateY: '-50%' }}
-        className="fixed top-0 left-0 w-[6px] h-[6px] rounded-full bg-white pointer-events-none z-[99999] mix-blend-difference" />
-      <motion.div style={{ x: rx, y: ry, translateX: '-50%', translateY: '-50%', borderColor: accent }}
-        animate={{ width: big ? 52 : 30, height: big ? 52 : 30, opacity: big ? 0.7 : 0.35 }}
-        transition={{ type: 'spring', stiffness: 200, damping: 22 }}
-        className="fixed top-0 left-0 rounded-full border pointer-events-none z-[99998] transition-colors duration-300" />
-    </>
-  );
-}
-
-/* ── Constellation Logo ─────────────────────────── */
-function ConstellationLogo() {
-  const dots = [
-    { cx: 12, cy: 8  },
-    { cx: 24, cy: 4  },
-    { cx: 36, cy: 10 },
-    { cx: 20, cy: 20 },
-    { cx: 32, cy: 24 },
-  ];
-  const lines = [[0,1],[1,2],[1,3],[3,4],[2,4]];
-  return (
-    <svg width="48" height="28" viewBox="0 0 48 28" className="overflow-visible">
-      {lines.map(([a,b], i) => (
-        <motion.line key={i}
-          x1={dots[a].cx} y1={dots[a].cy} x2={dots[b].cx} y2={dots[b].cy}
-          stroke="rgba(180,77,255,0.4)" strokeWidth="0.8"
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-          transition={{ delay: i * 0.12, duration: 0.8 }}
-        />
-      ))}
-      {dots.map((d, i) => (
-        <motion.circle key={i} cx={d.cx} cy={d.cy} r={i === 3 ? 2.5 : 1.5}
-          fill={i === 3 ? '#b44dff' : 'rgba(200,160,255,0.7)'}
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: i * 0.1, duration: 0.4, type: 'spring' }}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export default function Navbar() {
-  const [open, setOpen]       = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname              = usePathname();
+  const [open,      setOpen]      = useState(false);
+  const [scrolled,  setScrolled]  = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 24);
@@ -91,121 +27,145 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (open) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
   return (
     <>
-      <Cursor />
+      <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
       <motion.nav
-        initial={{ y: -110, opacity: 0 }}
+        initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.23,1,0.32,1] }}
-        className={cn(
-          'fixed left-0 right-0 z-50 flex justify-center px-4 transition-all duration-500',
-          scrolled ? 'top-3' : 'top-5'
-        )}
+        transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+        className="fixed left-0 right-0 z-50 flex justify-center px-4 top-4"
       >
-        <div className={cn(
-          'w-full max-w-5xl flex items-center justify-between px-5 py-3 rounded-2xl transition-all duration-500',
-          scrolled
-            ? 'glass border-white/10 shadow-[0_0_80px_rgba(90,20,200,0.2)]'
-            : 'bg-white/[0.02] border border-white/[0.05]'
-        )}>
+        <div className="w-full max-w-5xl flex items-center justify-between px-5 py-3 rounded-2xl bg-black/45 backdrop-blur-xl border border-white/[0.05] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300">
 
           {/* Logo */}
-          <Link href="/" data-cur="#b44dff" className="flex items-center gap-3 group">
-            <ConstellationLogo />
+          <Link href="/" className="flex items-center gap-1.5 group">
             <div>
-              <div className="font-display text-sm font-bold tracking-[0.2em] text-white group-hover:txt-cosmic transition-all">
-                COSMOS
+              <div className="flex items-center gap-1">
+                <span className="font-sans text-sm font-bold tracking-[0.08em] text-[var(--text-primary)] group-hover:text-white transition-colors">
+                  KESTRO
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] group-hover:bg-[var(--accent-light)] transition-colors" />
               </div>
-              <div className="font-code text-[8px] text-white/20 tracking-[0.35em]">AGENCY</div>
+              <div className="font-mono text-[9px] text-[var(--text-muted)] tracking-[0.06em]">
+                STUDIOS
+              </div>
             </div>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1 bg-white/[0.03] rounded-xl px-1 py-1 border border-white/[0.05]">
+          <div className="hidden md:flex items-center gap-1 bg-white/[0.03] rounded-xl px-1 py-1 border border-white/[0.06]">
             {navItems.map(item => {
               const active = pathname === item.href;
               return (
                 <Link key={item.name} href={item.href}
-                  data-cur={item.color}
                   className={cn(
-                    'relative flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-display font-semibold tracking-wider transition-all duration-300',
-                    active ? 'text-white' : 'text-white/30 hover:text-white'
+                    'relative flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-sans font-semibold tracking-wide transition-all duration-300',
+                    active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   )}
                 >
                   {active && (
                     <motion.div layoutId="nav-bg"
-                      className="absolute inset-0 rounded-lg"
-                      style={{ background: `rgba(${item.rgb},0.12)`, border: `1px solid rgba(${item.rgb},0.25)`, boxShadow: `0 0 20px rgba(${item.rgb},0.15)` }}
-                      transition={{ type:'spring', bounce:.15, duration:.5 }}
+                      className="absolute inset-0 rounded-lg bg-[var(--accent)] border border-[var(--accent-light)]/20"
+                      transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
                     />
                   )}
-                  <item.icon className="w-3.5 h-3.5 relative z-10" style={{ color: active ? item.color : 'inherit' }} />
+                  <item.icon className="w-3.5 h-3.5 relative z-10" style={{ color: active ? '#fff' : item.color }} />
                   <span className="relative z-10">{item.name}</span>
                 </Link>
               );
             })}
           </div>
 
-          {/* CTA */}
+          {/* CTA — triggers modal */}
           <div className="hidden md:block">
-            <Link href="/contact" data-cur="#ffffff"
-              className="group relative flex items-center gap-2 px-6 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider overflow-hidden"
+            <button
+              onClick={() => setModalOpen(true)}
+              className="group relative flex items-center gap-2 px-6 py-2.5 rounded-xl font-sans text-xs font-semibold tracking-wide overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-purple-500 to-indigo-600 anim-aurora" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#6366f1] to-[#818cf8]" />
               <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity" />
-              <span className="relative z-10 text-white">Launch</span>
-              <Rocket className="relative z-10 w-3.5 h-3.5 text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+              <span className="relative z-10 text-white">Get in Touch</span>
+              <ArrowRight className="relative z-10 w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
+            </button>
           </div>
 
           {/* Mobile toggle */}
           <button onClick={() => setOpen(!open)}
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 bg-white/05 text-white/50 hover:text-white"
+            className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <AnimatePresence mode="wait">
               {open
-                ? <motion.div key="x" initial={{rotate:-90,opacity:0}} animate={{rotate:0,opacity:1}} exit={{rotate:90,opacity:0}}><X size={15}/></motion.div>
-                : <motion.div key="m" initial={{rotate:90,opacity:0}} animate={{rotate:0,opacity:1}} exit={{rotate:-90,opacity:0}}><Menu size={15}/></motion.div>
+                ? <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}><X size={15} /></motion.div>
+                : <motion.div key="m" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}><Menu size={15} /></motion.div>
               }
             </AnimatePresence>
           </button>
         </div>
       </motion.nav>
 
-      {/* Mobile menu */}
+      {/* Mobile slide panel */}
       <AnimatePresence>
         {open && (
-          <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
-            className="fixed inset-0 z-40 md:hidden"
-          >
-            <div className="absolute inset-0 nebula-home" />
-            <div className="relative pt-28 px-6 flex flex-col gap-3">
-              {navItems.map((item, i) => (
-                <motion.div key={item.name}
-                  initial={{opacity:0, x:-24}} animate={{opacity:1, x:0}}
-                  transition={{delay: i*0.07, ease:[0.23,1,0.32,1]}}
+          <>
+            {/* Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 md:hidden bg-black/60 backdrop-blur-sm"
+            />
+
+            {/* Panel */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              className="fixed top-0 right-0 bottom-0 z-40 md:hidden w-[280px] bg-[var(--bg-secondary)] border-l border-white/[0.06]"
+            >
+              <div className="pt-24 px-6 flex flex-col gap-2">
+                {navItems.map((item, i) => {
+                  const active = pathname === item.href;
+                  return (
+                    <motion.div key={item.name}
+                      initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.06, ease: [0.23, 1, 0.32, 1] }}
+                    >
+                      <Link href={item.href} onClick={() => setOpen(false)}
+                        className={cn(
+                          'flex items-center gap-3 p-4 rounded-xl border transition-all',
+                          active
+                            ? 'bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--text-primary)]'
+                            : 'bg-white/[0.02] border-white/[0.06] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        )}
+                      >
+                        <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/[0.04]">
+                          <item.icon className="w-4 h-4" style={{ color: item.color }} />
+                        </div>
+                        <span className="font-sans font-semibold text-sm">{item.name}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+
+                <motion.button
+                  initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+                  onClick={() => { setOpen(false); setModalOpen(true); }}
+                  className="w-full py-3.5 mt-3 rounded-xl font-sans font-semibold tracking-wide text-white text-sm bg-gradient-to-r from-[#6366f1] to-[#818cf8]"
                 >
-                  <Link href={item.href} onClick={() => setOpen(false)}
-                    className="flex items-center gap-4 p-5 rounded-2xl border border-white/05"
-                    style={{ background: `rgba(${item.rgb},0.06)`, borderColor: `rgba(${item.rgb},0.2)` }}
-                  >
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                      style={{ background: `rgba(${item.rgb},0.15)` }}>
-                      <item.icon className="w-5 h-5" style={{ color: item.color }} />
-                    </div>
-                    <span className="font-display font-bold text-white tracking-wide">{item.name}</span>
-                  </Link>
-                </motion.div>
-              ))}
-              <motion.button initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.25}}
-                className="w-full py-4 mt-2 rounded-xl font-display font-bold tracking-wider text-white text-sm bg-gradient-to-r from-violet-600 to-purple-600 shadow-[0_0_30px_rgba(139,92,246,0.4)]"
-              >
-                Launch Project →
-              </motion.button>
-            </div>
-          </motion.div>
+                  Get in Touch →
+                </motion.button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

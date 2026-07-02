@@ -46,7 +46,7 @@ function SpaceShooterGame() {
     const nebulas = Array.from({ length: 5 }, () => ({
       x: Math.random()*W, y: Math.random()*H,
       r: 80+Math.random()*140,
-      hue: [140,160,120,180][Math.floor(Math.random()*4)],
+      hue: [240, 260, 280, 220][Math.floor(Math.random()*4)], // Blue / purple / violet hues
       a: 0.02+Math.random()*0.04,
     }));
 
@@ -102,25 +102,25 @@ function SpaceShooterGame() {
       if(thrusting){
         // Engine glow
         const eg=ctx.createRadialGradient(0,12,0,0,12,22);
-        eg.addColorStop(0,'rgba(0,255,163,.8)'); eg.addColorStop(1,'rgba(0,255,163,0)');
+        eg.addColorStop(0,'rgba(99,102,241,.8)'); eg.addColorStop(1,'rgba(99,102,241,0)');
         ctx.beginPath(); ctx.arc(0,12,22,0,Math.PI*2); ctx.fillStyle=eg; ctx.fill();
         // Flame
         const flen=8+Math.random()*12;
         ctx.beginPath(); ctx.moveTo(-4,10); ctx.lineTo(0,10+flen); ctx.lineTo(4,10);
-        ctx.strokeStyle=`rgba(0,255,163,${.6+Math.random()*.4})`; ctx.lineWidth=2;
-        ctx.shadowColor='#00ffa3'; ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
+        ctx.strokeStyle=`rgba(99,102,241,${.6+Math.random()*.4})`; ctx.lineWidth=2;
+        ctx.shadowColor='#818cf8'; ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
       }
 
       // Hull
       ctx.beginPath();
       ctx.moveTo(0,-14); ctx.lineTo(-10,10); ctx.lineTo(-4,6); ctx.lineTo(0,8); ctx.lineTo(4,6); ctx.lineTo(10,10);
       ctx.closePath();
-      ctx.strokeStyle='#00ffa3'; ctx.lineWidth=2;
-      ctx.shadowColor='#00ffa3'; ctx.shadowBlur=16; ctx.stroke(); ctx.shadowBlur=0;
+      ctx.strokeStyle='#818cf8'; ctx.lineWidth=2;
+      ctx.shadowColor='#6366f1'; ctx.shadowBlur=16; ctx.stroke(); ctx.shadowBlur=0;
 
       // Cockpit
       ctx.beginPath(); ctx.arc(0,-4,3.5,0,Math.PI*2);
-      ctx.fillStyle='rgba(0,255,163,.45)'; ctx.fill();
+      ctx.fillStyle='rgba(167,139,250,.45)'; ctx.fill();
       ctx.restore();
     }
 
@@ -136,8 +136,8 @@ function SpaceShooterGame() {
         else      ctx.lineTo(Math.cos(a)*rv, Math.sin(a)*rv);
       }
       ctx.closePath();
-      ctx.fillStyle = r.hp>1 ? 'rgba(0,60,25,.65)' : 'rgba(0,40,18,.45)';
-      ctx.strokeStyle= r.hp>1 ? 'rgba(0,210,100,.65)' : 'rgba(0,170,80,.45)';
+      ctx.fillStyle = r.hp>1 ? 'rgba(30,27,75,.65)' : 'rgba(15,15,35,.45)';
+      ctx.strokeStyle= r.hp>1 ? 'rgba(129,140,248,.65)' : 'rgba(99,102,241,.45)';
       ctx.lineWidth=r.hp>1?1.8:1.2;
       ctx.fill(); ctx.stroke();
       ctx.restore();
@@ -211,7 +211,7 @@ function SpaceShooterGame() {
           b.x+=b.vx*dt; b.y+=b.vy*dt; b.life-=dt;
           if(b.life<=0||b.x<-10||b.x>W+10||b.y<-10||b.y>H+10){bullets.splice(i,1);continue;}
           ctx.beginPath(); ctx.arc(b.x,b.y,2.5,0,Math.PI*2);
-          ctx.fillStyle='#00ffa3'; ctx.shadowColor='#00ffa3'; ctx.shadowBlur=10; ctx.fill(); ctx.shadowBlur=0;
+          ctx.fillStyle='#818cf8'; ctx.shadowColor='#6366f1'; ctx.shadowBlur=10; ctx.fill(); ctx.shadowBlur=0;
         }
 
         /* ── Rocks ── */
@@ -233,10 +233,10 @@ function SpaceShooterGame() {
             const b=bullets[j];
             if(Math.hypot(b.x-rock.x,b.y-rock.y)<rock.r){
               bullets.splice(j,1); hit=true; rock.hp--;
-              burst(b.x,b.y,5,'rgba(0,255,120,.9)');
+              burst(b.x,b.y,5,'rgba(167,139,250,.9)');
               if(rock.hp<=0){
                 score+=rock.pts; scoreFlash=28;
-                burst(rock.x,rock.y,20,'rgba(0,255,120,.85)');
+                burst(rock.x,rock.y,20,'rgba(129,140,248,.85)');
                 if(rock.r>28){
                   for(let k=0;k<2;k++){
                     const nr=rock.r*.55;
@@ -256,8 +256,8 @@ function SpaceShooterGame() {
             lives--;
             ship.invincible=130;
             ship.vx=-rock.vx*2; ship.vy=-rock.vy*2;
-            burst(ship.x,ship.y,24,'rgba(0,255,163,.8)');
-            if(lives<=0){ burst(ship.x,ship.y,42,'rgba(0,255,163,.95)'); gameOver=true; }
+            burst(ship.x,ship.y,24,'rgba(99,102,241,.8)');
+            if(lives<=0){ burst(ship.x,ship.y,42,'rgba(167,139,250,.95)'); gameOver=true; }
           }
         }
 
@@ -276,8 +276,8 @@ function SpaceShooterGame() {
 
       /* ── HUD ── */
       ctx.font='bold 14px "Fira Code",monospace';
-      ctx.fillStyle=scoreFlash>0?'#00ffa3':'rgba(0,255,163,.55)';
-      ctx.shadowColor='#00ffa3'; ctx.shadowBlur=scoreFlash>0?22:3;
+      ctx.fillStyle=scoreFlash>0?'#a78bfa':'rgba(129,140,248,.55)';
+      ctx.shadowColor='#6366f1'; ctx.shadowBlur=scoreFlash>0?22:3;
       ctx.fillText(`SCORE  ${String(score).padStart(6,'0')}`, 16, 30);
       ctx.fillText(`LV ${level}`, W-72, 30);
       ctx.shadowBlur=0;
@@ -287,29 +287,29 @@ function SpaceShooterGame() {
       for(let i=0;i<lives;i++){
         ctx.save(); ctx.translate(16+i*24,52); ctx.rotate(-Math.PI/2);
         ctx.beginPath(); ctx.moveTo(0,-7); ctx.lineTo(-5,6); ctx.lineTo(0,3); ctx.lineTo(5,6); ctx.closePath();
-        ctx.strokeStyle='rgba(0,255,163,.65)'; ctx.lineWidth=1.4; ctx.stroke();
+        ctx.strokeStyle='rgba(129,140,248,.65)'; ctx.lineWidth=1.4; ctx.stroke();
         ctx.restore();
       }
 
       // Controls hint
       ctx.font='9px "Fira Code",monospace';
-      ctx.fillStyle='rgba(0,255,163,.18)';
+      ctx.fillStyle='rgba(99,102,241,.22)';
       ctx.textAlign='center';
       ctx.fillText('WASD/ARROWS to move · SPACE or CLICK to fire', W/2, H-12);
       ctx.textAlign='left';
 
       /* ── Game Over overlay ── */
       if(gameOver){
-        ctx.fillStyle='rgba(1,13,4,.82)'; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='rgba(7,7,10,.85)'; ctx.fillRect(0,0,W,H);
         ctx.textAlign='center';
         ctx.font='bold 42px "Unbounded",sans-serif';
-        ctx.fillStyle='#00ffa3'; ctx.shadowColor='#00ffa3'; ctx.shadowBlur=35;
+        ctx.fillStyle='#818cf8'; ctx.shadowColor='#6366f1'; ctx.shadowBlur=35;
         ctx.fillText('GAME OVER', W/2, H/2-28); ctx.shadowBlur=0;
         ctx.font='16px "Fira Code",monospace';
-        ctx.fillStyle='rgba(0,255,163,.7)';
+        ctx.fillStyle='rgba(129,140,248,.7)';
         ctx.fillText(`FINAL SCORE: ${score}`, W/2, H/2+18);
         ctx.font='11px "Fira Code",monospace';
-        ctx.fillStyle='rgba(0,255,163,.35)';
+        ctx.fillStyle='rgba(129,140,248,.35)';
         ctx.fillText('— CLICK TO PLAY AGAIN —', W/2, H/2+52);
         ctx.textAlign='left';
       }
@@ -349,44 +349,44 @@ const stack=['UNITY','UNREAL','BLENDER','C#','HLSL','WEBGL','THREE.JS','PHOTON',
 
 export default function GamingPage() {
   return (
-    <main className="min-h-screen nebula-game text-white selection:bg-[#00ffa3]/20 selection:text-[#00ffa3]">
+    <main className="min-h-screen bg-gaming text-[var(--text-primary)]">
 
       {/* HERO */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0 grid-cosmic opacity-40 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]"/>
+        <div className="absolute inset-0 grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]"/>
 
-        <div className="container mx-auto px-6 pt-28 pb-16 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 relative z-10">
+        <div className="container mx-auto px-6 pt-20 pb-12 lg:pt-28 lg:pb-16 grid grid-cols-1 lg:grid-cols-2 items-start lg:items-center gap-6 lg:gap-12 relative z-10">
 
           {/* Text */}
           <motion.div initial={{opacity:0,x:-50}} animate={{opacity:1,x:0}} transition={{duration:.9,ease:[0.23,1,0.32,1]}}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#00ffa3]/25 bg-[#00ffa3]/06 text-[#00ffa3] text-[9px] font-code tracking-[.25em] uppercase mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#34d399]/20 bg-[#34d399]/[0.06] text-[#34d399] text-[11px] font-mono tracking-[.08em] uppercase mb-4 lg:mb-6">
               <Gamepad2 className="w-3 h-3"/> Level Up Your Brand
             </div>
-            <h1 className="font-display font-black text-5xl md:text-7xl leading-[.88] tracking-tight mb-6">
-              <span className="block text-white/20">Forging</span>
-              <span className="block" style={{background:'linear-gradient(120deg,#00ffa3,#00e5ff)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>Virtual</span>
-              <span className="block text-white">Worlds.</span>
+            <h1 className="font-sans font-black text-5xl md:text-7xl leading-[.88] tracking-tight mb-4 uppercase">
+              <span className="block text-[var(--text-muted)]">Forging</span>
+              <span className="block text-gradient text-gradient-gaming font-sans font-black">Virtual</span>
+              <span className="block text-[var(--text-primary)]">Worlds.</span>
             </h1>
-            <p className="text-white/35 text-lg leading-relaxed mb-10 max-w-md">
-              We engineer <span className="text-white/70">immersive experiences</span> — from hyper-casual hits to AAA cinematic worlds.
-              <br/><span className="text-[#00ffa3]/55 text-sm">↑ Play our mini-game demo to feel the craft.</span>
+            <p className="text-[var(--text-secondary)] text-base md:text-lg leading-relaxed mb-6 lg:mb-8 max-w-md">
+              We engineer <span className="text-[var(--text-primary)]">immersive experiences</span> — from hyper-casual hits to AAA cinematic worlds.
+              <br/><span className="text-[#34d399]/60 text-xs mt-1 block">↑ Play our mini-game demo to feel the craft.</span>
             </p>
-            <div className="flex flex-wrap gap-4 mb-12">
+            <div className="flex flex-wrap gap-4 mb-6 lg:mb-8">
               <motion.button whileHover={{scale:1.02}} whileTap={{scale:.96}}
-                className="group relative px-8 py-4 rounded-xl font-display font-bold text-sm tracking-wider text-black overflow-hidden"
+                className="group relative px-8 py-4 rounded-xl font-sans font-bold text-sm tracking-wider text-black overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#00ffa3] to-[#00e5ff]"/>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#34d399] to-[#38bdf8]"/>
                 <span className="relative z-10 flex items-center gap-2">Start Development <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/></span>
               </motion.button>
-              <button className="px-8 py-4 rounded-xl font-display font-semibold text-sm tracking-wider text-white/40 hover:text-white border border-white/08 hover:border-white/18 bg-white/03 transition-all">
+              <button className="px-8 py-4 rounded-xl font-sans font-semibold text-sm tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-white/[0.06] hover:border-white/[0.12] bg-white/[0.02] transition-all">
                 View Portfolio
               </button>
             </div>
             <div className="flex gap-8">
               {[['20+','Games Shipped'],['60fps','Guaranteed'],['5★','Client Rating']].map(([v,l])=>(
                 <div key={l}>
-                  <div className="font-display text-xl font-bold" style={{background:'linear-gradient(120deg,#00ffa3,#00e5ff)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>{v}</div>
-                  <div className="font-code text-[9px] text-white/20 tracking-[.2em] uppercase">{l}</div>
+                  <div className="font-sans font-bold text-xl text-gradient text-gradient-gaming">{v}</div>
+                  <div className="font-mono text-[11px] text-[var(--text-muted)] tracking-[.08em] uppercase">{l}</div>
                 </div>
               ))}
             </div>
@@ -394,49 +394,68 @@ export default function GamingPage() {
 
           {/* GAME BOX */}
           <motion.div initial={{opacity:0,scale:.88}} animate={{opacity:1,scale:1}} transition={{duration:1.1,delay:.35,ease:[0.23,1,0.32,1]}}>
-            <div className="relative rounded-3xl overflow-hidden border border-[#00ffa3]/15 shadow-[0_0_80px_rgba(0,255,163,0.12)]" style={{height:'500px',background:'#010d04'}}>
+            <div className="relative rounded-3xl overflow-hidden border border-[#34d399]/15 shadow-[0_0_60px_rgba(52,211,153,0.08)]" style={{height:'500px',background:'#010d04'}}>
               <SpaceShooterGame/>
             </div>
             <div className="mt-3 flex items-center justify-between px-1">
-              <span className="font-code text-[9px] text-white/18 tracking-[.15em]">// INTERACTIVE DEMO · FULLY PLAYABLE</span>
-              <span className="font-code text-[9px] text-[#00ffa3]/30 tracking-[.12em]">WASD · SPACE TO FIRE</span>
+              <span className="font-mono text-[11px] text-[var(--text-muted)] tracking-[.06em]">// INTERACTIVE DEMO · FULLY PLAYABLE</span>
+              <span className="font-mono text-[11px] text-[#34d399]/40 tracking-[.06em]">WASD · SPACE TO FIRE</span>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* FEATURES */}
-      <section className="py-24 border-t border-white/[0.04]">
+      <section className="section-padding border-t border-white/[0.05]">
         <div className="container mx-auto px-6">
           <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} className="mb-14">
-            <span className="font-code text-[9px] tracking-[.3em] text-white/18 uppercase">Capabilities</span>
-            <h2 className="font-display font-black text-4xl mt-3 text-white">What we build</h2>
+            <span className="font-mono text-[11px] tracking-[.08em] text-[var(--text-muted)] uppercase">Capabilities</span>
+            <h2 className="font-sans font-semibold text-4xl mt-3 text-[var(--text-primary)]">What we build</h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {features.map((f,i)=>(
               <motion.div key={f.title} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-20px'}} transition={{delay:i*.07,duration:.7,ease:[0.23,1,0.32,1]}}
-                className="group p-6 rounded-2xl border border-white/[0.05] bg-white/[0.02] hover:border-[#00ffa3]/22 hover:bg-[#00ffa3]/[0.03] transition-all duration-500"
+                className="group p-6 rounded-2xl border border-white/[0.05] bg-white/[0.01] hover:border-[var(--gaming)]/20 hover:bg-[var(--gaming)]/[0.02] transition-all duration-500"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#00ffa3]/08 flex items-center justify-center text-[#00ffa3] mb-5 group-hover:scale-110 group-hover:shadow-[0_0_14px_rgba(0,255,163,0.3)] transition-all">
+                <div className="w-10 h-10 rounded-xl bg-[var(--gaming)]/10 flex items-center justify-center text-[var(--gaming)] mb-5 group-hover:scale-110 group-hover:shadow-[0_0_14px_rgba(129,140,248,0.2)] transition-all">
                   <f.icon className="w-5 h-5"/>
                 </div>
-                <h3 className="font-display font-bold text-base text-white mb-2">{f.title}</h3>
-                <p className="text-white/28 text-sm leading-relaxed">{f.desc}</p>
+                <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] mb-2">{f.title}</h3>
+                <p className="text-[var(--text-secondary)] text-sm leading-relaxed">{f.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <section className="py-14 border-t border-white/[0.04] overflow-hidden">
-        <div className="container mx-auto px-6">
-          <p className="font-code text-[9px] text-white/12 text-center mb-8 tracking-[.4em] uppercase">Tech Stack</p>
-          <div className="overflow-hidden">
-            <div className="flex gap-5 anim-marquee" style={{width:'max-content'}}>
-              {[...stack,...stack].map((s,i)=>(
-                <div key={i} className="shrink-0 px-5 py-2.5 rounded-lg border border-white/06 bg-white/02 font-display font-bold text-sm text-white/20 hover:text-[#00ffa3] hover:border-[#00ffa3]/30 transition-all cursor-default">{s}</div>
-              ))}
+      {/* TECH MATRIX */}
+      <section className="py-20 border-t border-white/[0.05] bg-white/[0.01]">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <p className="font-mono text-[10px] text-[var(--text-muted)] text-center mb-10 tracking-[.08em] uppercase">Structured Core Tech Stack</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <h4 className="font-mono text-[10px] text-[var(--gaming)] uppercase tracking-widest mb-4 border-b border-white/[0.04] pb-2">Engines & Physics</h4>
+              <div className="space-y-2">
+                {['Unity Engine Client', 'Unreal Engine 5', 'Three.js / WebGL', 'PhysX / Box2D'].map(t => (
+                  <div key={t} className="px-4 py-2.5 rounded-lg border border-white/[0.04] bg-white/[0.01] font-sans text-xs text-[var(--text-secondary)]">{t}</div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="font-mono text-[10px] text-[var(--gaming)] uppercase tracking-widest mb-4 border-b border-white/[0.04] pb-2">Languages & Shaders</h4>
+              <div className="space-y-2">
+                {['C# / .NET Core', 'C++ / Blueprints', 'HLSL / GLSL Shaders', 'WebGPU / WASM'].map(t => (
+                  <div key={t} className="px-4 py-2.5 rounded-lg border border-white/[0.04] bg-white/[0.01] font-sans text-xs text-[var(--text-secondary)]">{t}</div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="font-mono text-[10px] text-[var(--gaming)] uppercase tracking-widest mb-4 border-b border-white/[0.04] pb-2">Multiplayer & Ops</h4>
+              <div className="space-y-2">
+                {['Photon Core Networking', 'Mirror Multiplayer', 'Docker / AWS Edge', 'Wwise Audio Logic'].map(t => (
+                  <div key={t} className="px-4 py-2.5 rounded-lg border border-white/[0.04] bg-white/[0.01] font-sans text-xs text-[var(--text-secondary)]">{t}</div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

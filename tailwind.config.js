@@ -1,43 +1,52 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        // AI Section Colors (Purple/Indigo)
-        ai: {
-          main: "#a855f7", // Purple-500
-          dark: "#581c87", // Purple-900
-          glow: "#d8b4fe",
+        bg: {
+          primary: '#09090b',
+          secondary: '#111113',
+          elevated: '#1a1a1e',
+          surface: '#222226',
         },
-        // Gaming Section Colors (Neon Green/Black)
+        accent: {
+          DEFAULT: '#6366f1',
+          light: '#818cf8',
+          muted: '#4f46e5',
+        },
         gaming: {
-          main: "#00ff9d", // Neon Green
-          dark: "#0a0a0a", // Almost Black
-          accent: "#ff0055", // Cyberpunk Red
+          DEFAULT: '#34d399',
+          subtle: 'rgba(52,211,153,0.10)',
         },
-        // Fullstack Section Colors (Blue/Slate)
+        ai: {
+          DEFAULT: '#a78bfa',
+          subtle: 'rgba(167,139,250,0.10)',
+        },
         tech: {
-          main: "#3b82f6", // Blue-500
-          dark: "#1e293b", // Slate-800
+          DEFAULT: '#38bdf8',
+          subtle: 'rgba(56,189,248,0.10)',
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        mono: ["var(--font-roboto-mono)", "monospace"],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', '"Courier New"', 'monospace'],
       },
       animation: {
-        "spin-slow": "spin 10s linear infinite",
-        float: "float 6s ease-in-out infinite",
+        'float': 'float 6s ease-in-out infinite',
+        'marquee': 'marquee 32s linear infinite',
       },
       keyframes: {
         float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-20px)" },
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
         },
       },
     },
