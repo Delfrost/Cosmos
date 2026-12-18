@@ -1,25 +1,18 @@
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Pool } from 'pg';
+import { configuredDatabaseUrl } from './database-url';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
-
-let prismaClient: PrismaClient;
-
-if (process.env.NODE_ENV === 'production') {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  const adapter = new PrismaPg(pool);
-  prismaClient = new PrismaClient({ adapter });
-} else {
-  if (!globalForPrisma.prisma) {
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-    const adapter = new PrismaPg(pool);
-    globalForPrisma.prisma = new PrismaClient({
-      adapter,
-      log: ['error', 'warn'],
-    });
-  }
-  prismaClient = globalForPrisma.prisma;
+function createClient() {
+  const connectionString = configuredDatabaseUrl();
+  if (!connectionString) throw new Error('DATABASE_URL is required');
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
-
-export const db = prismaClient;
+// Initialize on first use so static builds do not require a database connection.
+export const db = new Proxy({} as PrismaClient, {
+  get(_target, key) {
+    const client = globalForPrisma.prisma ??= createClient();
+    const value = Reflect.get(client, key);
+    return typeof value === 'function' ? value.bind(client) : value;
+  },
+});

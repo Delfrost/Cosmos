@@ -23,17 +23,79 @@ model ContactSubmission {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   passwordHash String
   name         String
-  role         String   @default("user")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         String    @default("user") // "user" or "admin"
+  companyName  String?
+  phone        String?
+  createdBy    String?   // ID of admin who created this account
+  projects     Project[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
 model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+model LogbookEntry {
+  id              String   @id @default(cuid())
+  companyName     String
+  contactName     String
+  phone           String?
+  email           String?
+  businessType    String
+  projectInterest String
+  status          String   @default("Follow-up")
+  source          String   @default("Manual")
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+  @@index([companyName])
+}
+
+model Project {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  serviceType  String
+  description  String?
+  stage        String    @default("Discovery") // Discovery, Architecture & Design, Development, Testing & QA, Live Deployment
+  progress     Int       @default(15)          // 0 to 100%
+  startDate    DateTime  @default(now())
+  targetDate   DateTime?
+  liveUrl      String?
+  invoices     Invoice[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([stage])
+}
+
+model Invoice {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  invoiceNo   String    @unique
+  amount      Decimal   @db.Decimal(14, 2)
+  currency    String    @default("INR")
+  status      String    @default("Pending") // Pending, Paid, Overdue
+  dueDate     DateTime
+  paidAt      DateTime?
+  paymentRef  String?
+  description String
+  createdAt   DateTime  @default(now())
+
+  @@index([projectId])
+  @@index([status])
 }

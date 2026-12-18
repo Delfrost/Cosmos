@@ -1,0 +1,222 @@
+.scene { --rule: #a7d5fb45; --muted: #bbd5ec; }
+.layout { position: relative; display: grid; gap: clamp(26px, 5vw, 58px); max-width: 1120px; }
+.intro { align-self: center; max-width: 39rem; }
+.intro > p { margin-top: 17px; max-width: 36rem; color: #daeafb; font-size: clamp(1rem, 1.6vw, 1.17rem); text-shadow: 0 2px 9px #030913; }
+.layout:has(.erpBoard) { grid-template-columns: minmax(0, .71fr) minmax(0, 1.29fr); align-items: center; }
+.layout:has(.webScene) .intro { justify-self: center; text-align: center; }
+.layout:has(.webScene) .intro > p { margin-inline: auto; }
+.layout:has(.flightDeck) .intro { max-width: 52rem; }
+
+.aiConsole,
+.erpBoard,
+.browserFrame,
+.flightDeck {
+  --glass-fill: rgb(5 14 27 / .39);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: 32px;
+  color-scheme: dark;
+  box-shadow: 0 26px 66px #03091376, inset 0 1px 1px #c4e7ff4d;
+}
+.aiConsole,
+.erpBoard { padding: clamp(15px, 3vw, 30px); }
+
+.aiToolbar,
+.erpControls {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: start;
+  gap: 14px clamp(14px, 5vw, 65px);
+}
+.aiToolbar label,
+.erpControls label,
+.rangeControl {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #eff7ff;
+  font-size: .875rem;
+  font-weight: 620;
+}
+.aiToolbar select,
+.erpControls select {
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #08192a;
+  color: #f4f9ff;
+}
+.rangeControl > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 9px; }
+.rangeControl output { color: #a7daff; font-variant-numeric: tabular-nums; }
+.rangeControl input { width: 100%; min-height: 38px; accent-color: #97d4ff; cursor: pointer; }
+.label { color: var(--muted); font-size: .8rem; font-weight: 650; }
+
+.aiConsole { translate: 0 calc((1 - var(--scene-progress, 1)) * 46px); }
+.aiToolbar { padding: clamp(10px, 1.5vw, 17px); border-radius: 16px; background: #09182cd9; }
+.workflow {
+  --node-size: 54px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding-block: clamp(32px, 6vw, 62px);
+  text-align: center;
+}
+.workflow::before, .workflow::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(clamp(32px, 6vw, 62px) + var(--node-size) / 2);
+  inset-inline: 12.6%;
+  height: 2px;
+  background: #345d80;
+  transform-origin: left;
+  scale: calc(.25 + var(--scene-progress, 1) * .75) 1;
+}
+.workflow::after {
+  background: #8ed2ff;
+  box-shadow: 0 0 12px #68b8ffb5;
+  scale: var(--step) 1;
+  transition: scale 230ms ease;
+}
+.workflow li { display: grid; justify-items: center; align-content: start; gap: 10px; color: #c1d8ed; font-size: .9rem; font-weight: 600; line-height: 1.2; }
+.workflow li > span { display: grid; width: var(--node-size); height: var(--node-size); place-items: center; border-radius: 50%; border: 1px solid #9bcfff6e; background: #0b1d31; }
+.workflow [data-reached=true] > span { background: #164570; color: #e9f7ff; }
+.workflow [aria-current] { color: #fff; }
+.workflow [aria-current] > span { border-color: #b9e9ff; box-shadow: 0 0 0 5px #aadfff33, 0 0 23px #58aaf678; }
+.aiEvidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  min-height: 125px;
+  padding: 15px clamp(14px, 2.3vw, 24px);
+  border: 1px solid var(--rule);
+  border-radius: 17px;
+  background: #081829f0;
+}
+.evidenceText { margin-top: 5px; font-size: clamp(.94rem, 1.5vw, 1.14rem); line-height: 1.4; }
+.evidenceSource { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #a8d8ff; font-size: .81rem; }
+.evidenceSource svg { flex: none; }
+.approval { display: grid; grid-template-columns: auto auto; align-items: center; gap: 1px 8px; padding-block: 7px; font-size: .875rem; cursor: pointer; }
+.approval input { width: 19px; height: 19px; accent-color: #a7d9ff; }
+.approval output { grid-column: 2; color: var(--muted); font-size: .77rem; }
+
+.erpBoard { translate: calc((1 - var(--scene-progress, 1)) * 56px) 0; }
+.erpHead,
+.erpControls { margin-bottom: 16px; }
+.erpHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.erpHead h3 { font-size: clamp(1.35rem, 3vw, 2.35rem); font-weight: 620; letter-spacing: -.04em; line-height: 1.07; }
+.erpHead svg { color: #aad9ff; }
+.erpControls { gap: 12px clamp(12px, 2.5vw, 32px); }
+.erpContent { overflow: clip; border: 1px solid var(--rule); border-radius: 16px; background: #071726ed; }
+.erpTable { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.erpTable :is(th, td) { padding: 10px clamp(9px, 2vw, 16px); border-bottom: 1px solid var(--rule); text-align: right; }
+.erpTable thead th { color: var(--muted); font-size: .78rem; font-weight: 500; }
+.erpTable :is(th, td):first-child { width: 55%; text-align: left; }
+.erpTable tbody th { font-weight: 600; }
+.inventoryMeter { display: block; height: 4px; max-width: 150px; margin-top: 6px; border-radius: 3px; background: #294660; overflow: clip; }
+.inventoryMeter i { display: block; height: 100%; background: #94d7ff; scale: calc(var(--stock) * (.25 + .75 * var(--scene-progress, 1))) 1; transform-origin: left; transition: scale 200ms ease; }
+.erpSummary { display: grid; grid-template-columns: .85fr .9fr 1.25fr; padding: 10px 8px 12px; }
+.erpSummary > div { padding-inline: 8px; }
+.erpSummary > div + div { border-inline-start: 1px solid var(--rule); }
+.erpSummary dt { color: var(--muted); font-size: .75rem; line-height: 1.25; }
+.erpSummary dd { color: #e4f5ff; font-size: clamp(1.23rem, 2.35vw, 1.9rem); font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.erpSummary [data-blocked=true] dd { color: #73c4ff; }
+
+.webScene { display: grid; gap: 17px; justify-items: center; min-width: 0; }
+.webWidth { width: min(100%, 490px); padding: 9px 15px 2px; border: 1px solid var(--rule); border-radius: 14px; background: #091b30ef; }
+.previewTrack { display: grid; justify-items: center; width: min(100%, 930px); padding-inline: 15px; min-height: 355px; align-content: start; }
+.browserFrame {
+  width: var(--preview-width);
+  min-width: min(285px, 100%);
+  padding: 12px;
+  border-radius: 24px;
+  translate: 0 calc((1 - var(--scene-progress, 1)) * 70px);
+}
+.browserBar { display: flex; gap: 8px; align-items: center; min-height: 35px; padding-inline: 10px; color: #c6e3fb; background: #091d34ee; border-radius: 13px 13px 0 0; font-size: .8rem; }
+.workspace { display: grid; grid-template-columns: minmax(104px, .31fr) minmax(0, 1fr); min-height: 232px; border-radius: 0 0 13px 13px; overflow: hidden; border: 1px solid #324b64; background: #ecf5ff; color: #102943; }
+.workspaceNav { display: grid; align-content: start; gap: 10px; padding: 15px 12px; border-inline-end: 1px solid #bed0e2; color: #254462; background: #dceafb; font-size: .81rem; }
+.workspaceMain { min-width: 0; padding: 15px; container-type: inline-size; }
+.workspaceMain .label { color: #385d80; }
+.workspaceMain h3 { font-size: clamp(1.22rem, 3vw, 1.75rem); letter-spacing: -.04em; font-weight: 680; line-height: 1.15; }
+.projectRows { display: grid; gap: 6px; margin-top: 12px; }
+.projectRows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 10px; padding: 8px; border: 1px solid #c9daeb; border-radius: 7px; background: #f9fcff; font-size: .79rem; }
+.projectRows li span { color: #345575; }
+.projectRows li span:last-child { text-align: right; }
+.workspace[data-layout=tablet], .workspace[data-layout=mobile] { grid-template-columns: 1fr; }
+.workspace:is([data-layout=tablet], [data-layout=mobile]) .workspaceNav { display: flex; justify-content: space-between; border-inline-end: 0; border-bottom: 1px solid #bed0e2; padding: 8px 12px; }
+.workspace[data-layout=mobile] .projectRows li { grid-template-columns: minmax(0, 1fr) auto; }
+.workspace[data-layout=mobile] .projectRows li span:first-of-type { grid-column: 1; }
+.workspace[data-layout=mobile] .projectRows li span:last-child { grid-column: 2; grid-row: 1 / span 2; }
+.resizeGrip {
+  position: absolute;
+  top: 48%;
+  right: -15px;
+  width: 30px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7fbff49c;
+  border-radius: 9px;
+  background: #153753;
+  color: #d0edff;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.flightDeck { padding: clamp(9px, 2vw, 20px); translate: 0 calc((1 - var(--scene-progress, 1)) * 52px); }
+.flightDeck :global(.preview-header) { background: #081b30; color: #c6eaff; border-color: var(--rule); border-radius: 15px 15px 0 0; }
+.flightDeck :global(.preview-game) {
+  position: relative;
+  isolation: isolate;
+  height: clamp(275px, 44vw, 490px);
+  background: radial-gradient(ellipse at 50% 110%, #1e5377 0, #0b223a 40%, #060f1e 78%);
+}
+.flightDeck :global(.preview-game)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 16px;
+  opacity: .48;
+  background: repeating-radial-gradient(circle at center, transparent 0 42px, #80c6ff2c 43px 44px, transparent 45px 70px);
+  scale: calc(.9 + var(--scene-progress, 1) * .1);
+  pointer-events: none;
+}
+.flightDeck :global(.preview-game):has(canvas)::before { display: none; }
+.flightDeck :global(.preview-game-controls) { background: #0d243a; border-top: 1px solid var(--rule); }
+.flightDeck :global(.preview-game-controls button) { border: 1px solid #91cbfa55; background: #173b5a; color: #e8f6ff; }
+.flightDeck :global(.preview-game-controls button:active) { background: #285e88; }
+.flightDeck :global(.preview-caption) { margin: 0; padding: 9px 12px; border-radius: 0 0 15px 15px; background: #081b30; color: #c6eaff; }
+
+@container (max-width: 274px) {
+  .projectRows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .projectRows li span:first-of-type { grid-column: 1; }
+  .projectRows li span:last-child { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 940px) {
+  .layout:has(.erpBoard) { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .aiConsole, .erpBoard, .flightDeck { border-radius: 23px; }
+  .erpBoard { translate: 0 calc((1 - var(--scene-progress, 1)) * 38px); }
+  .workspace { grid-template-columns: 1fr; }
+  .workspaceNav { display: flex; justify-content: space-between; padding-block: 8px; border-inline-end: 0; border-bottom: 1px solid #bed0e2; }
+}
+@media (max-width: 490px) {
+  .aiToolbar, .erpControls, .aiEvidence { grid-template-columns: 1fr; }
+  .workflow { --node-size: 43px; }
+  .workflow li { font-size: .78rem; }
+  .workflow li svg { width: 19px; }
+  .approval { justify-content: start; border-top: 1px solid var(--rule); }
+  .browserFrame { padding: 7px; }
+  .workspaceMain { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aiConsole, .erpBoard, .browserFrame, .flightDeck { translate: none; }
+  .inventoryMeter i { scale: var(--stock) 1; }
+}

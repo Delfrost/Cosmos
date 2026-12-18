@@ -1,28 +1,26 @@
+import { readJson, requestBodyError } from '@/lib/request-body';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { z } from 'zod';
 
 const schema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().toLowerCase().max(254).email(),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const body = await readJson(req);
     const { email } = schema.parse(body);
 
-    const existing = await db.newsletterSubscriber.findUnique({ where: { email } });
-    if (existing) {
-      return NextResponse.json({ success: true, message: 'Already subscribed' });
-    }
-
-    await db.newsletterSubscriber.create({ data: { email } });
+    await db.newsletterSubscriber.upsert({ where: { email }, create: { email }, update: {} });
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (err) {
+    const badRequest = requestBodyError(err);
+    if (badRequest) return badRequest;
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 422 });
     }
-    console.error('[newsletter/route]', err);
+    console.error('[newsletter/route] Request failed');
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

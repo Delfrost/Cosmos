@@ -1,0 +1,220 @@
+.studioDark {
+  --bg-primary: #080d17;
+  --bg-secondary: #0a1525;
+  --bg-elevated: #101f33;
+  --border: #7399bf47;
+  --text-primary: #f4f9ff;
+  --text-secondary: #b8cde2;
+  --accent: #91cbff;
+  --focus: #96d5ff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.studioDark :global(.end-cta .studio-button) { background: #e5f3ff; color: #122f4c; }
+.studioDark :global(.end-cta .studio-button:hover) { background: #b8dfff; }
+
+.hero,
+.detailHero,
+.services,
+.walkthrough {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #080d17;
+  color: #f7faff;
+  --focus: #96d5ff;
+}
+
+.heroImage,
+.detailImage,
+.servicesImage,
+.walkthroughImage {
+  z-index: -2;
+}
+
+.hero::after,
+.detailHero::after,
+.services::after,
+.walkthrough::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero {
+  min-height: clamp(570px, 70svh, 720px);
+  padding: clamp(120px, 15svh, 168px) 20px clamp(128px, 17svh, 185px);
+  text-align: center;
+}
+
+.heroImage > :global(.scene-image) { object-position: 50% 62%; }
+.hero::after { background: linear-gradient(180deg, #080d1780, transparent 38%, transparent 77%, #080d17); }
+.heroCopy { width: min(100%, 900px); margin: 0 auto; }
+.hero h1,
+.detailHero h1 {
+  font-size: clamp(4.25rem, 8.55vw, 8.25rem);
+  line-height: .91;
+  letter-spacing: -.077em;
+  font-weight: 640;
+  text-wrap: balance;
+}
+.heroCopy > p,
+.detailCopy > p:not(.serviceName) {
+  font-size: clamp(1.0625rem, 1.64vw, 1.375rem);
+  line-height: 1.45;
+  color: #dbe6f5;
+  text-wrap: pretty;
+}
+.heroCopy > p { margin: 26px auto 0; max-width: 31rem; }
+.heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; margin-top: 26px; }
+.hero .heroActions { justify-content: center; }
+.heroActions :global(.studio-button),
+.heroLink { min-height: 48px; padding: 0 18px; border-radius: 999px; }
+.heroActions :global(.studio-button) { background: #eff7ff; color: #0e253e; }
+.heroActions :global(.studio-button):hover { background: #cce5ff; }
+.heroLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f9ff;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #020a14;
+  transition: background-color 180ms ease;
+}
+.heroLink:hover { background: #eff7ff1f; }
+
+.services { padding-block: 58px clamp(74px, 10vw, 145px); }
+.servicesImage > :global(.scene-image) { object-position: 66% 50%; }
+.services::after { background: linear-gradient(180deg, #080d17 1%, #080d1700 35%, #080d1726 80%, #080d17cc); }
+.servicesInner { position: relative; max-width: 1120px; }
+.sectionHeading { margin-bottom: clamp(26px, 4vw, 48px); }
+.sectionHeading h2,
+.walkthrough h2 {
+  font-size: clamp(2.9rem, 5.5vw, 5.25rem);
+  font-weight: 620;
+  letter-spacing: -.067em;
+  line-height: .98;
+  text-wrap: balance;
+}
+.walkthrough h2 { font-size: clamp(2.65rem, 5vw, 5rem); text-wrap: pretty; text-shadow: 0 3px 14px #080d17; }
+.sectionHeading h2 { text-shadow: 0 3px 16px #080d17; }
+.serviceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 2vw, 26px); }
+.serviceCard {
+  --glass-fill: rgb(11 22 41 / .17);
+  isolation: isolate;
+  position: relative;
+  border-radius: 34px;
+}
+.serviceCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 32px 10px;
+  min-height: clamp(190px, 20vw, 263px);
+  padding: clamp(23px, 3vw, 35px);
+  translate: 0 calc((1 - var(--scene-progress, 1)) * 29px);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.serviceCard:nth-child(even) { translate: 0 calc((1 - var(--scene-progress, 1)) * 45px); }
+.serviceCard:hover {
+  background-color: rgb(19 37 64 / .3);
+  border-color: #b9dfff9c;
+  box-shadow: 0 18px 40px #030b1d70, inset 0 1px 1px #fff8;
+}
+.serviceIcon {
+  grid-column: 1 / -1;
+  color: var(--service-accent, #d3e7ff);
+  filter: drop-shadow(0 1px 3px #000a);
+}
+.serviceCardCopy { position: relative; isolation: isolate; }
+.serviceCardCopy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -19px -19px -14px -20px;
+  background: radial-gradient(ellipse at 35% 65%, #08112091, transparent 74%);
+  pointer-events: none;
+}
+.serviceCard h3 {
+  font-size: clamp(1.5rem, 2.75vw, 2.65rem);
+  font-weight: 630;
+  letter-spacing: -.054em;
+  line-height: 1.06;
+  text-wrap: pretty;
+  text-shadow: 0 1px 9px #000c, 0 2px 20px #000c;
+}
+.serviceCard p { margin-top: 8px; max-width: 30ch; color: #f0f6ff; line-height: 1.4; text-shadow: 0 1px 6px #000, 0 2px 13px #000; }
+.serviceArrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #e8f6ff60;
+  border-radius: 50%;
+  background: #08162c45;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.serviceCard:is(:hover, :focus-visible) .serviceArrow { color: #111f32; background: #ecf6ff; }
+.detailHero { padding-block: clamp(132px, 17vw, 205px) clamp(82px, 11vw, 140px); }
+.detailImage > :global(.scene-image) { object-position: 68% 50%; }
+.detailHero::after {
+  background: linear-gradient(90deg, #080d17 3%, #080d17e8 24%, #080d17a8 49%, #080d1722 82%), linear-gradient(0deg, #080d17, transparent 30%);
+}
+.detailCopy { position: relative; max-width: 1120px; }
+.detailHero h1 { font-size: clamp(3.65rem, 7.15vw, 7rem); max-width: 11ch; text-wrap: initial; }
+.serviceName { color: var(--service-accent, #d3e7ff); font-size: .96rem; font-weight: 650; margin-bottom: 18px; }
+.detailCopy > p:not(.serviceName) { margin-top: 23px; max-width: 34rem; }
+.studioDark[data-service='enterprise'] .detailImage > :global(.scene-image) { object-position: 76% 59%; }
+.studioDark[data-service='fullstack'] .detailHero { text-align: center; }
+.studioDark[data-service='fullstack'] .detailHero h1 { max-width: 13ch; margin-inline: auto; text-wrap: balance; }
+.studioDark[data-service='fullstack'] .detailCopy > p:not(.serviceName) { margin-inline: auto; }
+.studioDark[data-service='fullstack'] .heroActions { justify-content: center; }
+.studioDark[data-service='gaming'] .detailImage > :global(.scene-image) { object-position: 79% 70%; }
+.studioDark[data-service='gaming'] .detailHero h1 { max-width: 12ch; }
+.walkthrough { padding-block: clamp(65px, 8vw, 115px); }
+.walkthroughImage > :global(.scene-image) { object-position: 73% 52%; }
+.walkthrough::after { background: linear-gradient(180deg, #080d17, #080d1700 38%, #080d1755 78%, #080d17), linear-gradient(90deg, #080d17dc, #080d17a0 27%, transparent 57%); }
+.capabilities,
+.moreServices { max-width: 1120px; }
+.capabilities ul,
+.moreServices ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.capabilities li { border-top: 1px solid var(--border); padding: 17px 0; font-size: 1.0625rem; font-weight: 550; }
+.moreServices { padding-bottom: clamp(55px, 8vw, 106px); }
+.moreServices h2 { margin-bottom: 19px; font-size: clamp(1.65rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.04em; }
+.moreServices a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 59px; border-block: 1px solid var(--border); color: var(--text-secondary); }
+.moreServices a:hover { color: var(--accent); }
+.moreServices a svg { flex: none; }
+
+@media (max-width: 700px) {
+  .hero { min-height: 530px; padding-top: 128px; padding-bottom: 140px; }
+  .hero h1 { font-size: clamp(3.25rem, 12vw, 5.2rem); }
+  .heroImage > :global(.scene-image) { object-position: 58% 58%; }
+  .heroCopy > p { margin-top: 20px; }
+  .services { padding-top: 42px; }
+  .servicesImage > :global(.scene-image) { object-position: 65% 55%; }
+  .serviceGrid { grid-template-columns: 1fr; }
+  .serviceCard { min-height: 172px; border-radius: 26px; gap: 20px 8px; }
+  .detailHero { padding-block: 136px 79px; }
+  .detailHero h1 { font-size: clamp(3.2rem, 11vw, 5.25rem); }
+  .detailHero::after { background: linear-gradient(90deg, #080d17dd, #080d1777 80%), linear-gradient(0deg, #080d17, transparent 45%); }
+  .walkthrough { padding-top: 49px; }
+  .capabilities ul, .moreServices ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 440px) {
+  .heroActions { gap: 4px; }
+  .heroActions :global(.studio-button), .heroLink { padding-inline: 13px; }
+  .moreServices ul { grid-template-columns: 1fr; }
+  .moreServices li + li a { border-top: 0; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .serviceCardCopy::before { background: radial-gradient(ellipse at 30% 55%, #081120da, #08112075 42%, transparent 76%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard, .serviceCard:nth-child(even) { translate: none; }
+}

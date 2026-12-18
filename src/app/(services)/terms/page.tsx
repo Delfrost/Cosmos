@@ -4,14 +4,14 @@ const sections = [
   {
     title: '1. Acceptance of Terms',
     content: [
-      'By accessing or using the services provided by Astra Digital ("Astra", "we", "our"), you agree to be bound by these Terms of Service. If you do not agree to these terms, you may not use our services.',
+      'By accessing or using the services provided by Kestro Studios ("Kestro", "we", "our"), you agree to be bound by these Terms of Service. If you do not agree to these terms, you may not use our services.',
       'We reserve the right to modify these terms at any time. Continued use of our services after changes are posted constitutes acceptance of the revised terms. We will make reasonable efforts to notify clients of material changes.',
     ],
   },
   {
     title: '2. Services',
     content: [
-      'Astra provides digital product development services including, but not limited to, game development, AI/ML system engineering, fullstack web and application development, and technical consulting.',
+      'Kestro provides digital product development services including, but not limited to, game development, AI/ML system engineering, fullstack web and application development, and technical consulting.',
       'The specific scope, deliverables, timeline, and terms for each project are defined in individual project agreements or statements of work ("SOW") agreed upon by both parties. In the event of a conflict between these general terms and a project-specific SOW, the SOW shall prevail.',
     ],
   },
@@ -19,7 +19,7 @@ const sections = [
     title: '3. Intellectual Property',
     content: [
       'Unless otherwise specified in a project agreement, all intellectual property rights in deliverables created under a project are transferred to the client upon full payment. This includes source code, designs, documentation, and related materials.',
-      'Astra retains the right to use general knowledge, skills, techniques, and experience gained during the project, as well as any pre-existing tools, libraries, or frameworks that are not specific to the client\'s project. We may also showcase completed work in our portfolio unless a non-disclosure agreement specifies otherwise.',
+      'Kestro retains the right to use general knowledge, skills, techniques, and experience gained during the project, as well as any pre-existing tools, libraries, or frameworks that are not specific to the client\'s project. We may also showcase completed work in our portfolio unless a non-disclosure agreement specifies otherwise.',
     ],
   },
   {
@@ -33,7 +33,7 @@ const sections = [
   {
     title: '5. Limitation of Liability',
     content: [
-      'Astra\'s total liability for any claim arising from our services shall not exceed the total amount paid by the client for the specific project giving rise to the claim.',
+      'Kestro\'s total liability for any claim arising from our services shall not exceed the total amount paid by the client for the specific project giving rise to the claim.',
       'We shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, business opportunities, or goodwill, regardless of whether we have been advised of the possibility of such damages.',
       'We do not guarantee that our deliverables will be error-free, but we commit to addressing bugs and issues within a reasonable warranty period as defined in the project agreement.',
     ],
@@ -63,61 +63,33 @@ const sections = [
   {
     title: '9. Contact',
     content: [
-      'For questions about these Terms of Service, please contact us at hello@astra.dev. Astra Digital is headquartered in Vadodara, India, and serves clients worldwide.',
+      'For questions about these Terms of Service, please contact us at kestro2026@gmail.com. Kestro Studios is headquartered in Vadodara, India, and serves clients worldwide.',
     ],
   },
 ];
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <div className="absolute inset-0 grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_60%_40%_at_50%_20%,black,transparent)]" />
-
-      <div className="container-narrow pt-36 pb-24 relative z-10">
-        {/* Header */}
-        <div className="mb-16">
-          <span className="font-mono text-[11px] tracking-[.08em] text-[var(--text-muted)] uppercase">Legal</span>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight mt-3 mb-4">Terms of Service</h1>
-          <p className="text-[var(--text-secondary)] text-sm">
-            Last updated: June 2026 · Astra Digital
-          </p>
+    <>
+      <section className="page-hero">
+        <div className="studio-wrap">
+          <h1 className="page-title">Terms of service</h1>
+          <p className="studio-lead">Last updated June 2026</p>
         </div>
-
-        {/* Intro */}
-        <div className="mb-12 text-[var(--text-secondary)] text-[15px] leading-relaxed max-w-2xl">
-          <p>
-            These Terms of Service govern the relationship between Astra Digital and its clients. By engaging our services, you acknowledge that you have read, understood, and agree to be bound by these terms.
-          </p>
-        </div>
-
-        {/* Sections */}
-        <div className="space-y-10">
-          {sections.map((section) => (
-            <div key={section.title} className="border-t border-white/[0.06] pt-8">
-              <h2 className="font-sans font-semibold text-lg text-[var(--text-primary)] mb-4">
-                {section.title}
-              </h2>
-              <div className="space-y-4">
-                {section.content.map((paragraph, i) => (
-                  <p key={i} className="text-[var(--text-secondary)] text-[15px] leading-relaxed max-w-2xl">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Footer nav */}
-        <div className="mt-16 pt-8 border-t border-white/[0.06] flex items-center justify-between">
-          <Link href="/privacy" className="font-sans text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-            ← Privacy Policy
-          </Link>
-          <Link href="/contact" className="font-sans text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-            Contact Us →
-          </Link>
-        </div>
+      </section>
+      <div className="studio-wrap studio-section prose-page">
+        <section><p>These Terms of Service govern the relationship between Kestro Studios and its clients. By engaging our services, you acknowledge that you have read, understood, and agree to be bound by these terms.</p></section>
+        {sections.map((section) => (
+          <section key={section.title}>
+            <h2>{section.title}</h2>
+            {section.content.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+        ))}
+        <nav className="legal-links" aria-label="Related pages">
+          <Link href="/privacy">Privacy policy</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
       </div>
-    </main>
+    </>
   );
 }

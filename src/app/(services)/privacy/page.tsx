@@ -41,7 +41,7 @@ const sections = [
     title: '6. Your Rights',
     content: [
       'You have the right to access the personal data we hold about you, request correction of inaccurate data, request deletion of your data (subject to legal obligations), opt out of marketing communications at any time, and request a copy of your data in a portable format.',
-      'To exercise any of these rights, please contact us at hello@astra.dev. We will respond to your request within 30 days.',
+      'To exercise any of these rights, please contact us at kestro2026@gmail.com. We will respond to your request within 30 days.',
     ],
   },
   {
@@ -59,61 +59,33 @@ const sections = [
   {
     title: '9. Contact',
     content: [
-      'If you have questions or concerns about this Privacy Policy or our data practices, please contact us at hello@astra.dev. Astra Digital is based in Vadodara, India, and operates globally.',
+      'If you have questions or concerns about this Privacy Policy or our data practices, please contact us at kestro2026@gmail.com. Kestro Studios is based in Vadodara, India, and operates globally.',
     ],
   },
 ];
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <div className="absolute inset-0 grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_60%_40%_at_50%_20%,black,transparent)]" />
-
-      <div className="container-narrow pt-36 pb-24 relative z-10">
-        {/* Header */}
-        <div className="mb-16">
-          <span className="font-mono text-[11px] tracking-[.08em] text-[var(--text-muted)] uppercase">Legal</span>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight mt-3 mb-4">Privacy Policy</h1>
-          <p className="text-[var(--text-secondary)] text-sm">
-            Last updated: June 2026 · Astra Digital
-          </p>
+    <>
+      <section className="page-hero">
+        <div className="studio-wrap">
+          <h1 className="page-title">Privacy policy</h1>
+          <p className="studio-lead">Last updated June 2026</p>
         </div>
-
-        {/* Intro */}
-        <div className="mb-12 text-[var(--text-secondary)] text-[15px] leading-relaxed max-w-2xl">
-          <p>
-            At Astra Digital (&ldquo;Astra&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;), we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you interact with our website and services.
-          </p>
-        </div>
-
-        {/* Sections */}
-        <div className="space-y-10">
-          {sections.map((section) => (
-            <div key={section.title} className="border-t border-white/[0.06] pt-8">
-              <h2 className="font-sans font-semibold text-lg text-[var(--text-primary)] mb-4">
-                {section.title}
-              </h2>
-              <div className="space-y-4">
-                {section.content.map((paragraph, i) => (
-                  <p key={i} className="text-[var(--text-secondary)] text-[15px] leading-relaxed max-w-2xl">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Footer nav */}
-        <div className="mt-16 pt-8 border-t border-white/[0.06] flex items-center justify-between">
-          <Link href="/terms" className="font-sans text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-            Terms of Service →
-          </Link>
-          <Link href="/contact" className="font-sans text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-            Contact Us →
-          </Link>
-        </div>
+      </section>
+      <div className="studio-wrap studio-section prose-page">
+        <section><p>At Kestro Studios (&ldquo;Kestro&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;), we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you interact with our website and services.</p></section>
+        {sections.map((section) => (
+          <section key={section.title}>
+            <h2>{section.title}</h2>
+            {section.content.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+        ))}
+        <nav className="legal-links" aria-label="Related pages">
+          <Link href="/terms">Terms of service</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
       </div>
-    </main>
+    </>
   );
 }

@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kestro Studios
 
-## Getting Started
+Next.js agency website, lead logbook and client project portal.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js 20.19+ or 22.13+ and run `npm ci`.
+2. Copy `.env.example` to `.env`; supply your PostgreSQL URL and a signing key generated from at least 32 random bytes.
+3. Run `npx prisma generate`. For a new database, review the schema and run `npx prisma db push`. For an existing database, back it up and review `scripts/invoice-decimal.sql` before applying the monetary type change.
+4. Provision an administrator explicitly using `prisma/seed.ts` with ADMIN_EMAIL and a unique ADMIN_PASSWORD (12+ characters). The seed refuses to overwrite an existing account. It never creates demo invoices.
+5. Run `npm run dev`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verification
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`. The security checks exercise password hashing and authorization/error behavior using isolated route dependencies; they do not connect to a real database or send email.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment and recovery
 
-## Learn More
+Use a durable PostgreSQL database. Filesystem fallback data is no longer read or written. Before upgrading, inspect and securely import any legitimate `prisma/*_fallback.json` records into the database; retain a protected backup until reconciled. Never commit personal data or credentials.
 
-To learn more about Next.js, take a look at the following resources:
+Rotate any secrets previously committed to version control. Removing a file from the current Git index does not remove history or revoke secrets. Existing SHA-256 password hashes are rejected; provision or reset passwords through a controlled administrator recovery process before rollout. Changing JWT_SECRET invalidates existing sessions.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Contact submissions and CRM entries commit together. A persistence failure returns an error. Email delivery failures are logged while the saved inquiry remains available. Configure RESEND_API_KEY, FROM_EMAIL and NOTIFY_EMAIL and verify your sending domain before relying on email.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Online payment is deliberately disabled. Invoice settlement needs a real payment provider and verified webhook before it can be enabled. Reconcile any old simulated payments against actual bank records.
 
-## Deploy on Vercel
+Configure shared rate limiting at the hosting gateway. The local write limiter is per process. Set APP_ORIGIN to the public HTTPS origin behind a reverse proxy. Enable TRUST_PROXY_HEADERS only if the gateway replaces X-Real-IP and the application server is unreachable directly. The application rejects previously committed signing and database credentials. The Prisma CLI also rejects the historical database password.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Graph navigation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `graphify update .` after code changes. Open `graphify-out/graph.html` for the interactive graph. Semantic extraction requires a supported LLM backend; CSS and the Prisma schema require separate review because the current extractor skips them.
+
+## Portfolio sources
+
+Homepage project descriptions are based on public project documentation for [PayUp](https://github.com/Delfrost/PayUp), [TypeSlayer](https://github.com/Delfrost/TypeSlayer) and [CalMed](https://github.com/Delfrost/Calmed). These are presented as independent projects without client or production-outcome claims.
+
+The design review used Unslop by [Damir Sokolovsky](https://heydamir.design/unslop), CC BY 4.0.
